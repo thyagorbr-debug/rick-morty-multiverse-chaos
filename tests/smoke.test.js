@@ -25,7 +25,7 @@ global.localStorage={_d:{},getItem(k){return this._d[k]||null},
 global.requestAnimationFrame=()=>{};global.confirm=()=>true;
 global.addEventListener=()=>{};global.location={protocol:'file:'};
 const MODULES=['src/data/levels.js','src/core/save.js','src/audio/audio.js','src/core/input.js',
- 'src/core/state.js','src/ui/screens.js','src/core/flow.js','src/systems/combat.js',
+ 'src/core/state.js','src/gta/city.js','src/ui/screens.js','src/core/flow.js','src/systems/combat.js',
  'src/systems/physics-ai.js','src/ui/render.js','src/systems/world-v2.js','src/core/main.js'];
 let code=MODULES.map(m=>fs.readFileSync(path.join(ROOT,m),'utf8')).join('\n');
 code+=`
@@ -109,6 +109,36 @@ code+=`
  const recovered=loadSave();
  assert(recovered&&typeof recovered==='object','recuperação de save corrompido via backup');
  quitToMenu();drawMenuScene(2.2);renderInventory();renderLevels();renderAchievements();
+
+ // ---- Cidade aberta estilo GTA ----
+ startGTA(false);
+ assert(G.gta&&G.mode==='playing','GTA: cidade aberta inicia');
+ assert(GTA.buildings.length>40&&GTA.cars.length>15&&GTA.peds.length>20,'GTA: prédios, carros e pedestres');
+ for(let i=0;i<120;i++){keysDown.KeyD=true;updateGTA(1/60);drawGTA();}
+ keysDown.KeyD=false;
+ assert(P.x>poi('garage').x,'GTA: andar pela cidade');
+ const car0=GTA.cars[0];P.x=car0.x+30;P.y=car0.y;pressed.KeyE=true;updateGTA(1/60);delete pressed.KeyE;
+ assert(GTA.inCar===car0,'GTA: entrar no carro (E)');
+ for(let i=0;i<180;i++){keysDown.KeyW=true;updateGTA(1/60);}
+ keysDown.KeyW=false;
+ assert(Math.abs(car0.speed)>50||Math.hypot(car0.x-poi('garage').x,car0.y-poi('garage').y)>80,'GTA: dirigir');
+ pressed.KeyE=true;updateGTA(1/60);delete pressed.KeyE;
+ assert(!GTA.inCar,'GTA: sair do carro');
+ addWanted(2.5,'teste');assert(GTA.wanted>=2,'GTA: nível de procurado sobe');
+ for(let i=0;i<300;i++)updateGTA(1/60);
+ assert(GTA.cops.length+GTA.cars.filter(c=>c.police).length>0,'GTA: polícia persegue');
+ GTA.wanted=0;GTA.wantedHeat=0;GTA.cops=[];GTA.missionIdx=0;GTA.mission=null;
+ P.x=poi('garage').x;P.y=poi('garage').y;updateMission(1/60);
+ assert(GTA.mission&&GTA.mission.def.name==='Entrega na Garagem','GTA: missão inicia no marcador');
+ P.x=poi('school').x;P.y=poi('school').y;updateMission(1/60);
+ assert(GTA.mission.stage===1,'GTA: pegou o pacote');
+ const moneyBefore=GTA.money;
+ P.x=poi('garage').x;P.y=poi('garage').y;updateMission(1/60);
+ assert(!GTA.mission&&GTA.money>moneyBefore&&GTA.missionIdx===1,'GTA: missão cumprida com recompensa');
+ GTA.weapon=1;P.shootCd=0;mouse.x=700;mouse.y=200;const px0=P.x;gtaShoot(1/60);
+ assert(P.x!==px0,'GTA: portal gun teletransporta');
+ drawGTA();
+ assert(true,'GTA: desenho da cidade + minimapa sem erros');
  console.log('\\n🎉 TODOS OS TESTES DA v2.0 PASSARAM');
 })();`;
 eval(code);

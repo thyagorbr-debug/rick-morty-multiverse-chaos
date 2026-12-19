@@ -57,6 +57,18 @@ Cada dimensão tem paleta e cenário próprios (parallax em camadas), inimigos e
 
 Os sprites dos 5 personagens no jogo (parado, correndo/dash, atirando, invocando portal, teleportando/pulo, especial, dano e vitória) foram recortados dos mockups, com fundo removido, em `assets/rick/`, `assets/morty/`, `assets/beth/`, `assets/summer/` e `assets/poopy/`.
 
+## 🌆 Cidade Aberta (formato GTA)
+
+O jogo agora é **mundo aberto estilo GTA** (vista de cima): Multiverse City com ruas, quarteirões, prédios, tráfego, pedestres e ciclo dia/noite com chuva.
+
+- **Dirija:** `E` entra/sai do carro, `W/S` acelera/freia, `A/D` vira, `Espaço` freio de mão, `R` rádio.
+- **A pé:** `WASD` anda, `Shift` corre, mouse mira e atira, `1` Portal Gun (teletransporta), `2` Arma de Raios, `3` Granada Plumbus, `F` especial do personagem.
+- **Procurado ⭐:** crimes (roubar carro, atropelar, atirar, explodir) sobem o nível; polícia a pé e viaturas perseguem — fuja para esfriar, ou seja **preso** / **se ferre** e acorde no hospital.
+- **Missões (8):** entregas, táxi, corrida de checkpoints, coleta de cristais, fuga da Federação, destruição de carros e o Grande Golpe Portal — marcador amarelo e minimapa guiam você.
+- **Lugares:** Garagem do Rick, Loja (colete/munição), Hospital, Delegacia, Escola, Parque, Torre da Cidadela e Oficina (conserto).
+- **Modo Caos:** começa com procurado nível 3.
+- Personagens desbloqueiam ao cumprir missões; sprites dos mockups valem na cidade.
+
 ## 🧬 Personagens (5, com especial próprio no F)
 
 - **Rick** — equilibrado; especial *Sobrecarga Portal* (explosão interdimensional).

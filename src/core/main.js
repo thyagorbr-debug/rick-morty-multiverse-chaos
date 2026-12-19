@@ -5,7 +5,9 @@ function frame(ts){
   requestAnimationFrame(frame);
   const rawDt=Math.min(.033,(ts-lastTs)/1000||.016);lastTs=ts;
   pollGamepad();
-  if(G.mode==='playing'&&P){
+  if(G.mode==='playing'&&P&&G.gta){
+    updateGTA(rawDt);drawGTA();
+  }else if(G.mode==='playing'&&P){
     let dt=rawDt;
     if(G.hitstop>0){G.hitstop-=rawDt;dt*=.12;}
     G.time+=dt;
@@ -34,7 +36,7 @@ function frame(ts){
     if(G.arcade&&G.enemies.length===0&&!P.dead){gainFlurbos(20+G.wave*6);nextWave();}
     drawGame();
   }else if(G.mode==='paused'||G.mode==='shop'||G.mode==='gameover'||G.mode==='victory'){
-    if(P)drawGame();else{G.menuT+=rawDt;drawMenuScene(G.menuT);}
+    if(P&&G.gta)drawGTA();else if(P)drawGame();else{G.menuT+=rawDt;drawMenuScene(G.menuT);}
     updateDialog(rawDt);
   }else{
     G.menuT+=rawDt;
@@ -54,8 +56,8 @@ function openPanel(name,render){
   $('hud').classList.toggle('hidden',!(G.mode==='paused'&&P));
   $('touch').classList.add('hidden');
 }
-$('btn-play').onclick=()=>startLevel(0,false);
-$('btn-continue').onclick=()=>startLevel(Math.min(S.unlocked,5),false);
+$('btn-play').onclick=()=>startGTA(false);
+$('btn-continue').onclick=()=>startGTA(false);
 $('btn-levels').onclick=()=>openPanel('levels',renderLevels);
 $('btn-characters').onclick=()=>openPanel('characters',renderCharacters);
 $('btn-shop').onclick=()=>{shopReturn='menu';shopNextLevel=null;openPanel('shop',renderShop);};
@@ -63,7 +65,7 @@ $('btn-inventory').onclick=()=>{shopReturn='menu';openPanel('inventory',renderIn
 $('btn-skills').onclick=()=>{shopReturn='menu';openPanel('skills',renderSkills);};
 $('btn-pause-inventory').onclick=()=>{shopReturn='pause';renderInventory();showScreen('inventory');};
 $('btn-pause-skills').onclick=()=>{shopReturn='pause';renderSkills();showScreen('skills');};
-$('btn-arcade').onclick=()=>startLevel(irand(0,5),true);
+$('btn-arcade').onclick=()=>startGTA(true);
 $('btn-achievements').onclick=()=>openPanel('achievements',renderAchievements);
 $('btn-settings').onclick=()=>openPanel('settings',()=>{syncSettingsUI();renderControls();});
 $('btn-credits').onclick=()=>openPanel('credits');
@@ -75,13 +77,13 @@ document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{
 });
 $('btn-pause').onclick=()=>{AudioSys.resume();pauseGame();};
 $('btn-resume').onclick=resumeGame;
-$('btn-restart').onclick=()=>startLevel(G.level,G.arcade);
+$('btn-restart').onclick=()=>startGTA(G.arcade);
 $('btn-quit').onclick=quitToMenu;
 $('btn-pause-shop').onclick=()=>{shopReturn='pause';shopNextLevel=null;renderShop();showScreen('shop');};
 $('btn-pause-settings').onclick=()=>{shopReturn='pause';syncSettingsUI();renderControls();showScreen('settings');};
 $('btn-shop-next').onclick=()=>{if(shopNextLevel!==null)startLevel(shopNextLevel,false);};
-$('btn-retry').onclick=()=>startLevel(G.level,G.arcade);
-$('btn-victory-arcade').onclick=()=>startLevel(irand(0,5),true);
+$('btn-retry').onclick=()=>startGTA(G.arcade);
+$('btn-victory-arcade').onclick=()=>startGTA(true);
 $('set-master').oninput=e=>{S.settings.master=+e.target.value;save();AudioSys.resume();AudioSys.applyVol();};
 $('set-sens').oninput=e=>{S.settings.sens=+e.target.value;save();};
 $('set-flash').onchange=e=>{S.settings.reduceFlash=e.target.checked;save();};

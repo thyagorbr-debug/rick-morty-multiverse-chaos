@@ -2,7 +2,7 @@
 /* ---------------- Salvamento ---------------- */
 const SAVE_KEY='rick-morty-multiverse-chaos-v2';
 function defaultSave(){return{unlocked:0,completed:[],character:'rick',xp:0,xpLevel:1,flurbos:0,
- upgrades:{},achievements:{},kills:0,portalUses:0,deaths:0,leaderboard:[],difficulty:1,skillPoints:0,skills:{},inventory:{potion:1,battery:1,bomb:0,aegis:0},crystals:{},
+ upgrades:{},achievements:{},kills:0,portalUses:0,deaths:0,leaderboard:[],difficulty:1,skillPoints:0,skills:{},inventory:{potion:1,battery:1,bomb:0,aegis:0},crystals:{},gtaMission:0,
  settings:{master:90,music:55,sfx:80,quality:2,shake:true,touch:('ontouchstart' in window),sens:100,reduceFlash:false,colorblind:false,bigText:false},
  keys:{left:'KeyA',right:'KeyD',jump:'Space',dash:'ShiftLeft',portalA:'KeyQ',portalB:'KeyE',shoot:'KeyJ',shield:'KeyC',slow:'KeyV',meeseeks:'KeyR'}};}
 let S=defaultSave();

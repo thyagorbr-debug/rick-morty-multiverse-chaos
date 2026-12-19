@@ -7,7 +7,7 @@ const touchState={};
 let remapAction=null;
 function canvasPos(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};}
 canvas.addEventListener('mousemove',e=>{const p=canvasPos(e);const k=clamp((S.settings.sens||100)/100,.3,1.6);mouse.x=lerp(mouse.x,p.x,k);mouse.y=lerp(mouse.y,p.y,k);mouse.seen=true;});
-canvas.addEventListener('mousedown',e=>{AudioSys.resume();if(e.button===0)mouse.down=true;if(e.button===2)placePortal('B');});
+canvas.addEventListener('mousedown',e=>{AudioSys.resume();if(e.button===0)mouse.down=true;if(e.button===2&&!G.gta)placePortal('B');});
 window.addEventListener('mouseup',()=>mouse.down=false);
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('touchstart',e=>{AudioSys.resume();const p=canvasPos(e.touches[0]);mouse.x=p.x;mouse.y=p.y;},{passive:true});
@@ -18,7 +18,7 @@ window.addEventListener('keydown',e=>{
   if(!keysDown[e.code])pressed[e.code]=true;
   keysDown[e.code]=true;
   if(e.code==='Escape'||e.code==='KeyP'){if(G.mode==='playing')pauseGame();else if(G.mode==='paused')resumeGame();}
-  if(G.mode==='playing'){
+  if(G.mode==='playing'&&!G.gta){
     if(e.code==='Digit1')setWeapon(1);if(e.code==='Digit2')setWeapon(2);
     if(e.code===S.keys.portalA)placePortal('A');
     if(e.code===S.keys.portalB)placePortal('B');

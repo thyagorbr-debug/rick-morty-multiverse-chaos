@@ -49,13 +49,14 @@ function refreshMenu(){
   $('save-info').textContent='⬢ '+S.flurbos+' flurbos · NV '+S.xpLevel+' · '+S.completed.length+'/6 dimensões · '+charDef().emoji+' '+charDef().name;
 }
 function renderLevels(){
-  $('level-grid').innerHTML=LEVELS.map((L,i)=>{
-    const locked=i>S.unlocked,done=S.completed.includes(i);
-    return '<div class="card'+(locked?' locked':'')+'"><span class="emoji">'+(locked?'🔒':L.emoji)+'</span>'+
-    '<h4>Dimensão '+(i+1)+' — '+L.name+(done?' ✅':'')+'</h4><p>'+L.sub+'</p><p>👹 Chefão: '+L.boss+'</p><p>'+L.mech+'</p>'+
-    '<button class="btn" data-level="'+i+'" '+(locked?'disabled':'')+'>'+(locked?'Bloqueada':'🌀 Entrar')+'</button></div>';
+  const done=S.gtaMission||0;
+  $('level-grid').innerHTML=MISSIONS.map((m,i)=>{
+    const isDone=i<done,current=i===done%MISSIONS.length;
+    return '<div class="card'+(current?' selected':'')+'"><span class="emoji">'+(isDone?'✅':current?'🎯':'🌆')+'</span>'+
+    '<h4>Missão '+(i+1)+' — '+m.name+'</h4><p>'+m.desc+'</p><p>💰 Recompensa: ⬢ '+m.reward+'</p>'+
+    '<button class="btn" data-gta-mission="'+i+'">'+(current?'🌆 Jogar na cidade':'🌆 Ir para a cidade')+'</button></div>';
   }).join('');
-  document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>startLevel(+b.dataset.level,false));
+  document.querySelectorAll('[data-gta-mission]').forEach(b=>b.onclick=()=>startGTA(false));
 }
 function renderCharacters(){
   $('char-grid').innerHTML=CHARACTERS.map(c=>{
