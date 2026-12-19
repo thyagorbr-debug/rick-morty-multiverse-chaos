@@ -81,7 +81,7 @@ function updatePlayer(dt){
   P.shootCd-=dt;
   if(actionDown('shoot')&&P.shootCd<=0)playerShoot();
   // timers
-  P.invuln-=dt;P.portalCd-=dt;P.meeseeksCd-=dt;P.rapid-=dt;P.triple-=dt;P.specialCd-=dt;P.rage-=dt;P.panic-=dt;P.hurtT=(P.hurtT||0)-dt;P.portalT=(P.portalT||0)-dt;
+  P.invuln-=dt;P.portalCd-=dt;P.meeseeksCd-=dt;P.rapid-=dt;P.triple-=dt;P.specialCd-=dt;P.rage-=dt;P.panic-=dt;P.hurtT=(P.hurtT||0)-dt;P.portalT=(P.portalT||0)-dt;P.specialT=(P.specialT||0)-dt;
   P.energy=Math.min(P.maxEnergy,P.energy+(7+upg('energy')*2.2)*c.regen*(hasSkill('energy1')?1.4:1)*dt);
   if(S.character==='poopy'){P.regenT+=dt;if(P.regenT>14){P.regenT=0;if(P.hp<P.maxHp){P.hp++;floatText(P.x,P.y-20,'+❤ Ooh wee!','#ff8fab');updateHUD();}}}
   const wasGround=P.onGround,fallV=P.vy;

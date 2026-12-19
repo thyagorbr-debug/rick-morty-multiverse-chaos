@@ -11,7 +11,7 @@ function newPlayer(){
   const maxHp=5+upg('hp')+c.hp;
   return{x:80,y:GROUND_Y-60,w:34,h:54,vx:0,vy:0,face:1,onGround:false,coyote:0,jumpBuffer:0,jumps:0,
    hp:maxHp,maxHp,energy:60+upg('energy')*25,maxEnergy:60+upg('energy')*25,
-   dashCd:0,dashTime:0,invuln:0,shootCd:0,portalCd:0,meeseeksCd:0,shield:false,rapid:0,triple:0,specialCd:0,rage:0,panic:0,hurtT:0,portalT:0,
+   dashCd:0,dashTime:0,invuln:0,shootCd:0,portalCd:0,meeseeksCd:0,shield:false,rapid:0,triple:0,specialCd:0,rage:0,panic:0,hurtT:0,portalT:0,specialT:0,
    anim:0,dead:false,regenT:0,droneAngle:0,droneCd:0};
 }
 function rngSeed(seed){let s=seed;return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648;};}

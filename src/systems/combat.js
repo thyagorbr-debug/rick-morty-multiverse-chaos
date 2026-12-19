@@ -70,7 +70,7 @@ function portalColor(which){
 function useSpecial(){
   if(G.mode!=='playing'||!P||P.dead)return;
   if(P.specialCd>0){floatText(P.x,P.y-26,'Especial em '+Math.ceil(P.specialCd)+'s','#ffd94d');return;}
-  P.specialCd=(hasSkill('special')?11:18);
+  P.specialCd=(hasSkill('special')?11:18);P.specialT=.8;
   unlockAch('special');AudioSys.sfx('levelup');
   const cx=P.x+P.w/2,cy=P.y+P.h/2;
   switch(S.character){

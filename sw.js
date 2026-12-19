@@ -1,6 +1,6 @@
 /* Service worker: cache offline do jogo (PWA) */
-const CACHE = 'multiverse-chaos-v3';
-const ASSETS = ['./', 'index.html', 'css/style.css', 'src/data/levels.js', 'src/core/save.js', 'src/audio/audio.js', 'src/core/input.js', 'src/core/state.js', 'src/ui/screens.js', 'src/core/flow.js', 'src/systems/combat.js', 'src/systems/physics-ai.js', 'src/ui/render.js', 'src/systems/world-v2.js', 'src/core/main.js', 'manifest.webmanifest', 'icon.svg', 'assets/rick-mockup.jpg', 'assets/rick/front.png', 'assets/rick/idle.png', 'assets/rick/portal.png', 'assets/rick/shoot.png', 'assets/rick/run.png', 'assets/rick/teleport-in.png', 'assets/rick/teleport-out.png', 'assets/rick/hurt.png', 'assets/rick/victory.png'];
+const CACHE = 'multiverse-chaos-v4';
+const ASSETS = ['./', 'index.html', 'css/style.css', 'src/data/levels.js', 'src/core/save.js', 'src/audio/audio.js', 'src/core/input.js', 'src/core/state.js', 'src/ui/screens.js', 'src/core/flow.js', 'src/systems/combat.js', 'src/systems/physics-ai.js', 'src/ui/render.js', 'src/systems/world-v2.js', 'src/core/main.js', 'manifest.webmanifest', 'icon.svg', 'assets/rick-mockup.jpg', 'assets/rick/front.png', 'assets/rick/idle.png', 'assets/rick/portal.png', 'assets/rick/shoot.png', 'assets/rick/run.png', 'assets/rick/teleport-in.png', 'assets/rick/teleport-out.png', 'assets/rick/hurt.png', 'assets/rick/victory.png', 'assets/morty-mockup.jpg', 'assets/morty/front.png', 'assets/morty/idle.png', 'assets/morty/portal.png', 'assets/morty/shoot.png', 'assets/morty/run.png', 'assets/morty/special.png', 'assets/morty/hover.png', 'assets/morty/hurt.png', 'assets/morty/victory.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

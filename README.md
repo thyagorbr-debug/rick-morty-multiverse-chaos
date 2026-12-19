@@ -47,7 +47,9 @@ Cada dimensão tem paleta e cenário próprios (parallax em camadas), inimigos e
 
 ![Mockup do Rick Sanchez — ângulos e ações](assets/rick-mockup.jpg)
 
-Os sprites do Rick no jogo (parado, correndo/dash, atirando, invocando portal, teleportando, dano e vitória) foram recortados deste mockup, com fundo removido, em `assets/rick/`.
+![Mockup do Morty Smith — ângulos e ações](assets/morty-mockup.jpg)
+
+Os sprites do Rick e do Morty no jogo (parado, correndo/dash, atirando, invocando portal, teleportando/hover, especial, dano e vitória) foram recortados dos mockups, com fundo removido, em `assets/rick/` e `assets/morty/`.
 
 ## 🧬 Personagens (5, com especial próprio no F)
 
