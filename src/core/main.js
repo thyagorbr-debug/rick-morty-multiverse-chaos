@@ -66,6 +66,7 @@ $('btn-skills').onclick=()=>{shopReturn='menu';openPanel('skills',renderSkills);
 $('btn-pause-inventory').onclick=()=>{shopReturn='pause';renderInventory();showScreen('inventory');};
 $('btn-pause-skills').onclick=()=>{shopReturn='pause';renderSkills();showScreen('skills');};
 $('btn-arcade').onclick=()=>startGTA(true);
+$('btn-god').onclick=()=>startGTA(false,true);
 $('btn-achievements').onclick=()=>openPanel('achievements',renderAchievements);
 $('btn-settings').onclick=()=>openPanel('settings',()=>{syncSettingsUI();renderControls();});
 $('btn-credits').onclick=()=>openPanel('credits');

@@ -88,13 +88,13 @@ function spawnPeds(n){
     GTA.peds.push({x,y,ang:rand(0,6.28),speed:rand(28,55),color:choice(shirts),hp:2,state:'walk',t:rand(0,4),dead:false,panic:0});
   }
 }
-function startGTA(chaos){
+function startGTA(chaos,god){
   AudioSys.resume();
   buildCity();
-  GTA.on=true;G.gta=true;G.mode='playing';G.arcade=!!chaos;G.time=0;G.score=0;
+  GTA.on=true;G.gta=true;GTA.god=!!god;G.mode='playing';G.arcade=!!chaos;G.time=0;G.score=0;
   GTA.cars=[];GTA.peds=[];GTA.cops=[];GTA.bullets=[];GTA.pickups=[];GTA.inCar=null;
   GTA.wanted=chaos?3:0;GTA.wantedHeat=chaos?3:0;GTA.bust=0;GTA.armor=0;GTA.weapon=1;
-  GTA.ammo={2:60+upg('energy')*10,3:6};GTA.money=S.flurbos;GTA.mission=null;
+  GTA.ammo={2:60+upg('energy')*10,3:6};GTA.money=god?999999:S.flurbos;if(god){S.unlocked=5;S.flurbos=GTA.money;GTA.armor=100;save();}GTA.mission=null;
   GTA.missionIdx=S.gtaMission||0;GTA.dayT=.32;GTA.rain=0;
   P=newPlayer();P.x=poi('garage').x;P.y=poi('garage').y+70;P.hp=P.maxHp*4;P.maxHp*=4; // vida estilo GTA (100+)
   // carros estacionados perto dos POIs + tráfego
@@ -102,7 +102,7 @@ function startGTA(chaos){
   spawnTraffic(16);spawnPeds(36);
   GTA.crystals=[];for(let i=0;i<10;i++)GTA.crystals.push({x:rand(150,CITY.w-150),y:rand(150,CITY.h-150),got:false});
   showScreen(null);
-  banner('🌆 RICK AND MORTY<br>MULTIVERSE CITY',2600);
+  banner(god?'👑 MODO DEUS<br>TUDO DESBLOQUEADO':'🌆 RICK AND MORTY<br>MULTIVERSE CITY',2600);
   say('Rick','Cidade aberta, Morty. Dirige, faz missão, não seja preso. E = entrar no carro.');
   $('objective').textContent='🌆 Mundo aberto — vá ao marcador amarelo para a missão, ou cause caos.';
   updateGTAHud();
@@ -114,18 +114,20 @@ function addWanted(n,why){
   if(GTA.wanted>before){gtaMsg('⭐ Nível de procurado: '+GTA.wanted+(why?' ('+why+')':''));AudioSys.sfx('boss');}
 }
 function damageGTA(dmg){
-  if(P.invuln>0)return;
+  if(GTA.god||P.invuln>0)return;
   if(GTA.armor>0){const ab=Math.min(GTA.armor,dmg*.7);GTA.armor-=ab;dmg-=ab;}
   P.hp-=dmg;P.hurtT=.4;GTA.shake=Math.min(8,GTA.shake+3);AudioSys.sfx('hurt');
   if(P.hp<=0)wasted();
 }
 function wasted(){
+  if(GTA.god){P.hp=P.maxHp;return;}
   S.deaths++;const fee=Math.min(200,Math.floor(GTA.money*.1));GTA.money-=fee;S.flurbos=GTA.money;save();
   banner('💀 SE FERROU!<br><small>Hospital: -⬢ '+fee+'</small>',3000);AudioSys.sfx('lose');
   GTA.wanted=0;GTA.wantedHeat=0;GTA.cops=[];GTA.inCar=null;
   P.x=poi('hospital').x;P.y=poi('hospital').y+70;P.hp=P.maxHp;GTA.mission=null;
 }
 function busted(){
+  if(GTA.god){GTA.bust=0;return;}
   const fee=Math.min(300,Math.floor(GTA.money*.15));GTA.money-=fee;S.flurbos=GTA.money;save();
   banner('🚔 PRESO!<br><small>Fiança: -⬢ '+fee+'</small>',3000);AudioSys.sfx('lose');
   GTA.wanted=0;GTA.wantedHeat=0;GTA.bust=0;GTA.cops=[];GTA.inCar=null;GTA.weapon=1;
@@ -217,6 +219,7 @@ function updateGTA(dt){
   if(pressed.Digit3)GTA.weapon=3;
   if(pressed.KeyR){GTA.radio=(GTA.radio+1)%4;gtaMsg('📻 Rádio: '+['Desligado','Portal FM','Cronenberg Rock','Meeseeks Pop'][GTA.radio]);}
   if(pressed.KeyF&&P.specialCd<=0)gtaSpecial();
+  if(pressed.KeyG){GTA.god=!GTA.god;if(GTA.god){S.unlocked=5;GTA.money=Math.max(GTA.money,999999);S.flurbos=GTA.money;GTA.armor=100;P.hp=P.maxHp;save();}gtaMsg(GTA.god?'👑 MODO DEUS ATIVADO: imortal, munição infinita, tudo desbloqueado':'Modo Deus desligado');}
   if(mouse.down&&!car)gtaShoot(dt);
   updateCars(dt);updatePeds(dt);updateCops(dt);updateBulletsGTA(dt);updateMission(dt);
   // procurado esfria longe da polícia
@@ -306,13 +309,13 @@ function gtaShoot(dt){
     return;
   }
   if(GTA.weapon===2){
-    if(GTA.ammo[2]<=0){gtaMsg('🔫 Sem munição! Compre na Loja do Rick.');P.shootCd=.4;return;}
-    GTA.ammo[2]--;P.shootCd=.16;AudioSys.sfx('shoot');
+    if(!GTA.god&&GTA.ammo[2]<=0){gtaMsg('🔫 Sem munição! Compre na Loja do Rick.');P.shootCd=.4;return;}
+    if(!GTA.god)GTA.ammo[2]--;P.shootCd=.16;AudioSys.sfx('shoot');
     GTA.bullets.push({x:P.x+Math.cos(aim)*24,y:P.y+Math.sin(aim)*24,vx:Math.cos(aim)*760,vy:Math.sin(aim)*760,life:.8,dmg:1,from:'player'});
     addWanted(.12,'tiros');
   }else{
-    if(GTA.ammo[3]<=0){gtaMsg('💣 Sem granadas!');P.shootCd=.4;return;}
-    GTA.ammo[3]--;P.shootCd=.7;AudioSys.sfx('shoot');
+    if(!GTA.god&&GTA.ammo[3]<=0){gtaMsg('💣 Sem granadas!');P.shootCd=.4;return;}
+    if(!GTA.god)GTA.ammo[3]--;P.shootCd=.7;AudioSys.sfx('shoot');
     GTA.bullets.push({x:P.x,y:P.y,vx:Math.cos(aim)*430,vy:Math.sin(aim)*430,life:.75,dmg:4,from:'player',grenade:true});
     addWanted(.3,'granada');
   }
@@ -461,7 +464,7 @@ function updateGTAHud(){
   const xl=$('xp-label');if(xl)xl.textContent='VIDA';
   const fl=$('flurbos');if(fl)fl.textContent='⬢ '+GTA.money;
   const wp=$('weapon-label');
-  if(wp)wp.textContent=GTA.weapons[GTA.weapon].icon+' '+GTA.weapons[GTA.weapon].name+(GTA.weapon>1?' ('+GTA.ammo[GTA.weapon]+')':'');
+  if(wp)wp.textContent=GTA.weapons[GTA.weapon].icon+' '+GTA.weapons[GTA.weapon].name+(GTA.weapon>1?' ('+(GTA.god?'∞':GTA.ammo[GTA.weapon])+')':'')+(GTA.god?'  👑 DEUS':'');
   const gd=$('gadget-label');
   if(gd)gd.textContent='⭐'.repeat(GTA.wanted)+'☆'.repeat(5-GTA.wanted)+(GTA.inCar?'  🚗 '+Math.round(Math.abs(GTA.inCar.speed)*.36)+' km/h':'');
   const sp=$('special-label');

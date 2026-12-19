@@ -139,6 +139,14 @@ code+=`
  assert(P.x!==px0,'GTA: portal gun teletransporta');
  drawGTA();
  assert(true,'GTA: desenho da cidade + minimapa sem erros');
+
+ // ---- Modo Deus ----
+ startGTA(false,true);
+ assert(GTA.god&&S.unlocked===5,'DEUS: tudo desbloqueado');
+ const hpGod=P.hp;damageGTA(9999);assert(P.hp===hpGod,'DEUS: imortal');
+ GTA.weapon=2;GTA.ammo[2]=0;P.shootCd=0;mouse.x=800;mouse.y=200;gtaShoot(1/60);
+ assert(GTA.bullets.length>0,'DEUS: munição infinita');
+ busted();wasted();assert(GTA.wanted>=0&&P.hp===hpGod,'DEUS: não é preso nem morre');
  console.log('\\n🎉 TODOS OS TESTES DA v2.0 PASSARAM');
 })();`;
 eval(code);
