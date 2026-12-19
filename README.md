@@ -49,7 +49,13 @@ Cada dimensão tem paleta e cenário próprios (parallax em camadas), inimigos e
 
 ![Mockup do Morty Smith — ângulos e ações](assets/morty-mockup.jpg)
 
-Os sprites do Rick e do Morty no jogo (parado, correndo/dash, atirando, invocando portal, teleportando/hover, especial, dano e vitória) foram recortados dos mockups, com fundo removido, em `assets/rick/` e `assets/morty/`.
+![Mockup da Beth Smith — ângulos e ações](assets/beth-mockup.jpg)
+
+![Mockup da Summer Smith — ângulos e ações](assets/summer-mockup.jpg)
+
+![Mockup do Mr. Poopybutthole — ângulos e ações](assets/poopy-mockup.jpg)
+
+Os sprites dos 5 personagens no jogo (parado, correndo/dash, atirando, invocando portal, teleportando/pulo, especial, dano e vitória) foram recortados dos mockups, com fundo removido, em `assets/rick/`, `assets/morty/`, `assets/beth/`, `assets/summer/` e `assets/poopy/`.
 
 ## 🧬 Personagens (5, com especial próprio no F)
 

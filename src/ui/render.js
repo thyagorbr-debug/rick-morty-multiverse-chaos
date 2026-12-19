@@ -1,13 +1,18 @@
 /* Módulo: renderização Canvas (arte procedural, parallax, efeitos) */
 /* ---------------- Desenho ---------------- */
 /* Sprites do Rick recortados do mockup (assets/rick/*.png) */
-const CHAR_SPRITES={rick:{},morty:{}};
+const CHAR_SPRITES={rick:{},morty:{},beth:{},summer:{},poopy:{}};
 if(typeof Image!=='undefined'){
   for(const n of ['front','idle','portal','shoot','run','teleport-in','teleport-out','hurt','victory']){
     const img=new Image();img.src='assets/rick/'+n+'.png';CHAR_SPRITES.rick[n]=img;
   }
   for(const n of ['front','idle','portal','shoot','run','special','hover','hurt','victory']){
     const img=new Image();img.src='assets/morty/'+n+'.png';CHAR_SPRITES.morty[n]=img;
+  }
+  for(const cid of ['beth','summer','poopy']){
+    for(const n of ['front','idle','run','hover','shoot','special','hurt','victory']){
+      const img=new Image();img.src='assets/'+cid+'/'+n+'.png';CHAR_SPRITES[cid][n]=img;
+    }
   }
 }
 function drawCharSprite(id,x,yBottom,face,state,height,invuln){
@@ -25,10 +30,10 @@ function charState(id){
   if(G.mode==='victory')return 'victory';
   if(P.hurtT>0)return 'hurt';
   if(P.specialT>0&&CHAR_SPRITES[id]&&CHAR_SPRITES[id].special)return 'special';
-  if(P.portalT>0)return id==='rick'?(P.portalT>.22?'teleport-in':'teleport-out'):'portal';
+  if(P.portalT>0)return id==='rick'?(P.portalT>.22?'teleport-in':'teleport-out'):(id==='morty'?'portal':'shoot');
   if(P.dashTime>0)return 'run';
   if(P.shootCd>.14)return 'shoot';
-  if(!P.onGround)return id==='morty'?'hover':'run';
+  if(!P.onGround)return (CHAR_SPRITES[id]&&CHAR_SPRITES[id].hover)?'hover':'run';
   if(Math.abs(P.vx)>45)return 'run';
   return 'idle';
 }
@@ -412,7 +417,7 @@ function drawMenuScene(t){
   const bob=Math.sin(t*2.4)*5;
   if(!drawCharSprite('rick',W/2-120,GROUND_Y+2,1,'idle',104,false))drawCharacter(W/2-120,GROUND_Y-56+bob*.4,1,t*2,'rick',-.15,false);
   if(!drawCharSprite('morty',W/2-52,GROUND_Y+2,1,'idle',96,false))drawCharacter(W/2-52,GROUND_Y-52-bob*.4,1,t*2+2,'morty',.1,false);
-  drawCharacter(W/2+118,GROUND_Y-54+bob*.3,-1,t*2+4,'summer',Math.PI+.1,false);
+  if(!drawCharSprite('summer',W/2+118,GROUND_Y+2,-1,'idle',92,false))drawCharacter(W/2+118,GROUND_Y-54+bob*.3,-1,t*2+4,'summer',Math.PI+.1,false);
   drawCharacter(W/2+182,GROUND_Y-50-bob*.3,-1,t*2+1,'poopy',Math.PI,false);
   drawCharacter(W/2+248,GROUND_Y-54+bob*.35,-1,t*2+3,'beth',Math.PI-.1,false);
   if(Math.random()<.24)G.particles.push({x:rand(0,W),y:H+8,vx:rand(-16,16),vy:rand(-70,-34),
