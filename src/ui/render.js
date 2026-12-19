@@ -418,8 +418,8 @@ function drawMenuScene(t){
   if(!drawCharSprite('rick',W/2-120,GROUND_Y+2,1,'idle',104,false))drawCharacter(W/2-120,GROUND_Y-56+bob*.4,1,t*2,'rick',-.15,false);
   if(!drawCharSprite('morty',W/2-52,GROUND_Y+2,1,'idle',96,false))drawCharacter(W/2-52,GROUND_Y-52-bob*.4,1,t*2+2,'morty',.1,false);
   if(!drawCharSprite('summer',W/2+118,GROUND_Y+2,-1,'idle',92,false))drawCharacter(W/2+118,GROUND_Y-54+bob*.3,-1,t*2+4,'summer',Math.PI+.1,false);
-  drawCharacter(W/2+182,GROUND_Y-50-bob*.3,-1,t*2+1,'poopy',Math.PI,false);
-  drawCharacter(W/2+248,GROUND_Y-54+bob*.35,-1,t*2+3,'beth',Math.PI-.1,false);
+  if(!drawCharSprite('poopy',W/2+182,GROUND_Y+2,-1,'idle',88,false))drawCharacter(W/2+182,GROUND_Y-50-bob*.3,-1,t*2+1,'poopy',Math.PI,false);
+  if(!drawCharSprite('beth',W/2+248,GROUND_Y+2,-1,'idle',96,false))drawCharacter(W/2+248,GROUND_Y-54+bob*.35,-1,t*2+3,'beth',Math.PI-.1,false);
   if(Math.random()<.24)G.particles.push({x:rand(0,W),y:H+8,vx:rand(-16,16),vy:rand(-70,-34),
     life:rand(1.4,2.6),maxLife:2.6,color:choice(['#7CFC00','#37e6ff','#ff5cd0','#ffd94d']),r:rand(2,4.6)});
   for(const p of G.particles){ctx.globalAlpha=clamp(p.life/p.maxLife,0,1)*.85;
