@@ -1,0 +1,1 @@
+{"description":"Rick and Morty — Multiverse Chaos v2.0: ação/plataforma com portal gun, 6 dimensões, chefões em 3 fases, árvore de habilidades, inventário e modo infinito. Fan game sem fins comerciais.","license":"MIT","name":"rick-morty-multiverse-chaos","private":true,"scripts":{"serve":"python3 -m http.server 8000","test":"node tests/smoke.test.js"},"version":"2.0.0"}

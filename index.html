@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Rick and Morty — Multiverse Chaos v2.0</title>
+<meta name="description" content="Multiverse Chaos v2.0: ação/plataforma com portal gun, 6 dimensões, chefões em 3 fases, árvore de habilidades, inventário, 5 personagens e modo infinito. Fan game sem fins comerciais.">
+<meta name="theme-color" content="#0b1026">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="splash"><div class="portal-ring"></div><h1 class="logo"><span class="logo-rick">RICK</span> <span class="logo-and">and</span> <span class="logo-morty">MORTY</span></h1><h2 class="subtitle">MULTIVERSE CHAOS</h2><p>v2.0 · toque para continuar</p></div>
+  <div id="loading" class="hidden"><div class="portal-ring small"></div><h2 id="loading-title">Abrindo portal…</h2><div class="load-wrap"><div id="loading-bar"></div></div><p id="loading-tip"></p></div>
+  <canvas id="game" width="960" height="540" aria-label="Área do jogo"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="hud-left">
+      <div id="hearts" title="Vida"></div>
+      <div class="bar-wrap"><div id="energy-bar" class="bar energy"></div><span>ENERGIA</span></div>
+      <div class="bar-wrap"><div id="xp-bar" class="bar xp"></div><span id="xp-label">NV 1</span></div>
+    </div>
+    <div id="hud-center">
+      <div id="objective"></div>
+      <div id="boss-wrap" class="hidden"><div id="boss-name"></div><div class="bar-wrap boss"><div id="boss-bar" class="bar bossbar"></div></div></div>
+      <div id="combo" class="hidden"></div>
+    </div>
+    <div id="hud-right">
+      <div id="flurbos">⬢ 0</div>
+      <div id="weapon-label">🔫 Arma de Raios [1/2]</div>
+      <div id="gadget-label"></div><div id="special-label"></div><div id="items-label"></div>
+      <button id="btn-pause" class="icon-btn" title="Pausar (Esc/P)">⏸</button>
+    </div>
+    <div id="progress-wrap"><div id="progress-bar"></div></div>
+  </div>
+
+  <!-- Balão de diálogo -->
+  <div id="dialog" class="hidden"><b id="dialog-who"></b><span id="dialog-text"></span></div>
+  <div id="toast" class="hidden"></div>
+  <div id="banner" class="hidden"></div>
+
+  <!-- Controles touch -->
+  <div id="touch" class="hidden">
+    <div class="touch-left">
+      <button data-t="left" aria-label="Esquerda">◀</button>
+      <button data-t="right" aria-label="Direita">▶</button>
+      <button data-t="jump" aria-label="Pular">⬆</button>
+    </div>
+    <div class="touch-right">
+      <button data-t="portalA" aria-label="Portal azul">🌀</button>
+      <button data-t="portalB" aria-label="Portal verde">🟢</button>
+      <button data-t="dash" aria-label="Dash">💨</button>
+      <button data-t="weapon" aria-label="Trocar arma">🔁</button>
+      <button data-t="special" aria-label="Habilidade especial">⭐</button><button data-t="shoot" class="big" aria-label="Atirar">🔫</button>
+    </div>
+  </div>
+
+  <!-- MENU PRINCIPAL -->
+  <section id="screen-menu" class="screen">
+    <div class="portal-ring" aria-hidden="true"></div>
+    <h1 class="logo"><span class="logo-rick">RICK</span> <span class="logo-and">and</span> <span class="logo-morty">MORTY</span></h1>
+    <h2 class="subtitle">MULTIVERSE CHAOS <span class="vbadge">v2.0</span></h2>
+    <p class="tagline">“Wubba lubba dub dub!” — pegue a portal gun, Morty. A gente tem 6 dimensões pra salvar… ou destruir. Tanto faz.</p>
+    <nav class="menu-buttons">
+      <button id="btn-continue" class="btn primary hidden">▶ Continuar campanha</button>
+      <button id="btn-play" class="btn primary">🌀 Jogar campanha</button>
+      <button id="btn-levels" class="btn">🌌 Dimensões</button>
+      <button id="btn-characters" class="btn">🧬 Personagens</button>
+      <button id="btn-shop" class="btn">🛠 Loja do Rick</button>
+      <button id="btn-inventory" class="btn">🎒 Inventário</button>
+      <button id="btn-skills" class="btn">🌳 Árvore de Habilidades</button>
+      <button id="btn-arcade" class="btn">♾ Modo Infinito</button>
+      <button id="btn-achievements" class="btn">🏆 Conquistas</button>
+      <button id="btn-settings" class="btn">⚙ Configurações</button>
+      <button id="btn-credits" class="btn">🎬 Créditos</button>
+    </nav>
+    <div class="menu-footer">
+      <label>Dificuldade
+        <select id="difficulty">
+          <option value="0">Fácil (modo Morty)</option>
+          <option value="1" selected>Normal</option>
+          <option value="2">Difícil</option>
+          <option value="3">RICK (boa sorte)</option>
+        </select>
+      </label>
+      <span id="save-info"></span>
+    </div>
+  </section>
+
+  <!-- SELEÇÃO DE DIMENSÃO -->
+  <section id="screen-levels" class="screen panel hidden">
+    <h2>🌌 Escolha a dimensão</h2>
+    <div id="level-grid" class="grid"></div>
+    <button class="btn back" data-back>← Voltar</button>
+  </section>
+
+  <!-- PERSONAGENS -->
+  <section id="screen-characters" class="screen panel hidden">
+    <h2>🧬 Personagens jogáveis</h2>
+    <div id="char-grid" class="grid"></div>
+    <button class="btn back" data-back>← Voltar</button>
+  </section>
+
+  <!-- LOJA -->
+  <section id="screen-shop" class="screen panel hidden">
+    <h2>🛠 Loja de invenções do Rick</h2>
+    <p class="panel-sub">Flurbos: <b id="shop-flurbos">⬢ 0</b> · “Sem reembolso, Morty. Capitalismo interdimensional.”</p>
+    <div id="shop-grid" class="grid shop"></div>
+    <button id="btn-shop-next" class="btn primary hidden">▶ Próxima dimensão</button>
+    <button class="btn back" data-back>← Voltar</button>
+  </section>
+
+  <!-- INVENTÁRIO -->
+  <section id="screen-inventory" class="screen panel hidden">
+    <h2>🎒 Inventário</h2>
+    <p class="panel-sub">Flurbos: <b id="inv-flurbos">⬢ 0</b> · Use com as teclas 3, 4, 5 e 6 durante o jogo.</p>
+    <div id="inv-grid" class="grid"></div>
+    <button class="btn back" data-back>← Voltar</button>
+  </section>
+
+  <!-- ÁRVORE DE HABILIDADES -->
+  <section id="screen-skills" class="screen panel hidden">
+    <h2>🌳 Árvore de Habilidades</h2>
+    <p class="panel-sub">Pontos de habilidade: <b id="skill-points">0</b> · Ganhe 1 ponto a cada nível de XP. Nós avançados exigem os anteriores.</p>
+    <div id="skill-grid" class="grid"></div>
+    <button class="btn back" data-back>← Voltar</button>
+  </section>
+
+  <!-- CONQUISTAS + PLACAR -->
+  <section id="screen-achievements" class="screen panel hidden">
+    <h2>🏆 Conquistas</h2>
+    <div id="ach-grid" class="grid ach"></div>
+    <h3>♾ Placar do Modo Infinito (local)</h3>
+    <ol id="leaderboard"></ol>
+    <button class="btn back" data-back>← Voltar</button>
+  </section>
+
+  <!-- CONFIGURAÇÕES -->
+  <section id="screen-settings" class="screen panel hidden">
+    <h2>⚙ Configurações</h2>
+    <div class="settings">
+      <label>🔈 Volume geral <input type="range" id="set-master" min="0" max="100"></label>
+      <label>🎵 Música <input type="range" id="set-music" min="0" max="100"></label>
+      <label>🔊 Efeitos <input type="range" id="set-sfx" min="0" max="100"></label>
+      <label>✨ Qualidade gráfica
+        <select id="set-quality"><option value="0">Baixa</option><option value="1">Média</option><option value="2">Alta (bloom + partículas)</option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="set-shake"> Screen shake</label>
+      <label>🎯 Sensibilidade da mira <input type="range" id="set-sens" min="30" max="160"></label>
+      <label class="check"><input type="checkbox" id="set-touch"> Mostrar botões touch</label>
+      <label class="check"><input type="checkbox" id="set-flash"> Acessibilidade: reduzir flashes e tremores</label>
+      <label class="check"><input type="checkbox" id="set-colorblind"> Acessibilidade: portais laranja/azul (daltonismo)</label>
+      <label class="check"><input type="checkbox" id="set-bigtext"> Acessibilidade: texto maior</label>
+    </div>
+    <h3>⌨ Controles (clique e aperte a nova tecla)</h3>
+    <div id="controls-list"></div>
+    <p class="panel-sub">Mouse: mirar · Clique: atirar · Q/E: portais · 1/2: armas · 3–6: itens · F: habilidade especial · C: escudo · V: lentidão temporal · R: Meeseeks · Shift: dash · Gamepad suportado.</p>
+    <button id="btn-reset-save" class="btn danger">🗑 Apagar salvamento</button>
+    <button class="btn back" data-back>← Voltar</button>
+  </section>
+
+  <!-- PAUSA -->
+  <section id="screen-pause" class="screen panel hidden">
+    <h2>⏸ Pausado</h2>
+    <p class="panel-sub">“O tempo parou, Morty. Aproveita pra respirar.”</p>
+    <button id="btn-resume" class="btn primary">▶ Continuar</button>
+    <button id="btn-pause-shop" class="btn">🛠 Loja do Rick</button>
+    <button id="btn-pause-inventory" class="btn">🎒 Inventário</button>
+    <button id="btn-pause-skills" class="btn">🌳 Habilidades</button>
+    <button id="btn-pause-settings" class="btn">⚙ Configurações</button>
+    <button id="btn-restart" class="btn">↻ Reiniciar dimensão</button>
+    <button id="btn-quit" class="btn">🏠 Menu principal</button>
+  </section>
+
+  <!-- GAME OVER -->
+  <section id="screen-gameover" class="screen panel hidden">
+    <h2 class="red">💀 GAME OVER</h2>
+    <p id="gameover-text" class="panel-sub"></p>
+    <p id="gameover-stats" class="stats"></p>
+    <button id="btn-retry" class="btn primary">↻ Tentar de novo</button>
+    <button class="btn back" data-back>🏠 Menu principal</button>
+  </section>
+
+  <!-- VITÓRIA -->
+  <section id="screen-victory" class="screen panel hidden">
+    <h2 class="green">🏆 VITÓRIA INTERDIMENSIONAL!</h2>
+    <p class="panel-sub">“Viu, Morty? Salvar o multiverso é fácil. Difícil é pagar o aluguel.”</p>
+    <p id="victory-stats" class="stats"></p>
+    <button id="btn-victory-arcade" class="btn primary">♾ Jogar Modo Infinito</button>
+    <button class="btn back" data-back>🏠 Menu principal</button>
+  </section>
+
+  <!-- CRÉDITOS -->
+  <section id="screen-credits" class="screen panel hidden">
+    <h2>🎬 Créditos</h2>
+    <div class="credits">
+      <p><b>Rick and Morty — Multiverse Chaos v2.0</b></p>
+      <p>Jogo feito por fã, para uso estritamente particular e sem fins comerciais. Rick and Morty é criação de Justin Roiland e Dan Harmon (Adult Swim). Este projeto não é afiliado nem endossado pelos detentores dos direitos.</p>
+      <p>🎮 Design, código e arte procedural: Pipoco (assistente do Thyago)<br>
+      🎵 Música e efeitos: sintetizados via Web Audio API<br>
+      🔤 Fontes: Bungee e Rubik (Google Fonts, licença livre OFL)<br>
+      🛠 Tecnologia: HTML5 Canvas + JavaScript puro, sem dependências</p>
+      <p>“Ninguém existe de propósito. Ninguém pertence a lugar nenhum. Todo mundo vai morrer. Vem ver TV.”</p>
+    </div>
+    <button class="btn back" data-back>← Voltar</button>
+  </section>
+</div>
+<script src="src/data/levels.js"></script>
+<script src="src/core/save.js"></script>
+<script src="src/audio/audio.js"></script>
+<script src="src/core/input.js"></script>
+<script src="src/core/state.js"></script>
+<script src="src/ui/screens.js"></script>
+<script src="src/core/flow.js"></script>
+<script src="src/systems/combat.js"></script>
+<script src="src/systems/physics-ai.js"></script>
+<script src="src/ui/render.js"></script>
+<script src="src/systems/world-v2.js"></script>
+<script src="src/core/main.js"></script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+</script>
+</body>
+</html>
