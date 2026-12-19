@@ -61,7 +61,8 @@ function renderCharacters(){
   $('char-grid').innerHTML=CHARACTERS.map(c=>{
     const locked=S.unlocked<c.unlock&&!S.completed.includes(c.unlock-1)&&c.unlock>0;
     const sel=S.character===c.id;
-    return '<div class="card'+(sel?' selected':'')+(locked?' locked':'')+'"><span class="emoji">'+(locked?'🔒':c.emoji)+'</span>'+
+    const avatar=(c.id==='rick'&&!locked)?"<img src='assets/rick/front.png' alt='Rick Sanchez' style='height:110px;display:block;margin:0 auto 6px'>":"<span class='emoji'>"+(locked?'🔒':c.emoji)+"</span>";
+    return '<div class="card'+(sel?' selected':'')+(locked?' locked':'')+'">'+avatar+
     '<h4>'+c.name+'</h4><p>'+c.desc+'</p><p>⭐ <b>'+c.special+'</b> (F)</p>'+
     '<button class="btn" data-char="'+c.id+'" '+(locked?'disabled':'')+'>'+(sel?'✔ Selecionado':locked?'Bloqueado':'Escolher')+'</button></div>';
   }).join('');

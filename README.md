@@ -45,6 +45,10 @@ Teclas principais remapeáveis em Configurações (com sensibilidade de mira, vo
 
 Cada dimensão tem paleta e cenário próprios (parallax em camadas), inimigos específicos, **plataformas móveis**, **caixa transportável + placa de pressão** (cofre secreto), **3 cristais dimensionais secretos** 💎, eventos de **instabilidade dimensional** durante a fase e um **chefão com 3 fases**, ataques telegrafados (investida, leque de projéteis, invocação, salto com onda de choque), **janela de vulnerabilidade** (EXPOSTO = dano dobrado) e sequência de recompensa.
 
+![Mockup do Rick Sanchez — ângulos e ações](assets/rick-mockup.jpg)
+
+Os sprites do Rick no jogo (parado, correndo/dash, atirando, invocando portal, teleportando, dano e vitória) foram recortados deste mockup, com fundo removido, em `assets/rick/`.
+
 ## 🧬 Personagens (5, com especial próprio no F)
 
 - **Rick** — equilibrado; especial *Sobrecarga Portal* (explosão interdimensional).

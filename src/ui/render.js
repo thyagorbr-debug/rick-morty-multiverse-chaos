@@ -1,5 +1,32 @@
 /* Módulo: renderização Canvas (arte procedural, parallax, efeitos) */
 /* ---------------- Desenho ---------------- */
+/* Sprites do Rick recortados do mockup (assets/rick/*.png) */
+const RICK_SPRITES={};
+if(typeof Image!=='undefined'){
+  for(const n of ['front','idle','portal','shoot','run','teleport-in','teleport-out','hurt','victory']){
+    const img=new Image();img.src='assets/rick/'+n+'.png';RICK_SPRITES[n]=img;
+  }
+}
+function drawRickSprite(x,yBottom,face,state,height,invuln){
+  const img=RICK_SPRITES[state]||RICK_SPRITES.idle;
+  if(!img||!img.complete||!img.naturalWidth)return false;
+  const h=height||86,w=h*img.naturalWidth/img.naturalHeight;
+  ctx.save();ctx.translate(x,yBottom);ctx.scale(face,1);
+  if(invuln&&Math.floor(G.time*16)%2===0)ctx.globalAlpha=.35;
+  ctx.drawImage(img,-w/2,-h,w,h);
+  ctx.restore();return true;
+}
+function rickState(){
+  if(!P)return 'idle';
+  if(G.mode==='victory')return 'victory';
+  if(P.hurtT>0)return 'hurt';
+  if(P.portalT>0)return P.portalT>.22?'teleport-in':'teleport-out';
+  if(P.dashTime>0)return 'run';
+  if(P.shootCd>.14)return 'shoot';
+  if(!P.onGround)return 'run';
+  if(Math.abs(P.vx)>45)return 'run';
+  return 'idle';
+}
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);
   ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
 function drawBackground(L,cam,t){
@@ -321,7 +348,8 @@ function drawGame(){
     if(P.rage>0||P.panic>0){ctx.save();ctx.globalAlpha=.5+Math.sin(G.time*12)*.2;
       ctx.strokeStyle=P.rage>0?'#ff5c8a':'#ffd94d';ctx.lineWidth=4;
       ctx.beginPath();ctx.arc(P.x+P.w/2-cam,P.y+P.h/2,42,0,Math.PI*2);ctx.stroke();ctx.restore();}
-    drawCharacter(P.x+P.w/2-cam,P.y+2,P.face,P.anim,S.character,ang,P.invuln>0);
+    if(S.character==='rick'&&drawRickSprite(P.x+P.w/2-cam,P.y+P.h+2,P.face,rickState(),88,P.invuln>0&&P.hurtT<=0)){}
+    else drawCharacter(P.x+P.w/2-cam,P.y+2,P.face,P.anim,S.character,ang,P.invuln>0);
     if(upg('drone')>0){
       const dx=P.x+P.w/2+Math.cos(P.droneAngle)*52-cam,dy=P.y-14+Math.sin(P.droneAngle)*20;
       ctx.save();ctx.translate(dx,dy);
@@ -377,7 +405,7 @@ function drawMenuScene(t){
   drawPortal({x:W/2-300,y:GROUND_Y-110,which:'A'},0,t);
   drawPortal({x:W/2+300,y:GROUND_Y-110,which:'B'},0,t+2);
   const bob=Math.sin(t*2.4)*5;
-  drawCharacter(W/2-120,GROUND_Y-56+bob*.4,1,t*2,'rick',-.15,false);
+  if(!drawRickSprite(W/2-120,GROUND_Y+2,1,'idle',104,false))drawCharacter(W/2-120,GROUND_Y-56+bob*.4,1,t*2,'rick',-.15,false);
   drawCharacter(W/2-52,GROUND_Y-52-bob*.4,1,t*2+2,'morty',.1,false);
   drawCharacter(W/2+118,GROUND_Y-54+bob*.3,-1,t*2+4,'summer',Math.PI+.1,false);
   drawCharacter(W/2+182,GROUND_Y-50-bob*.3,-1,t*2+1,'poopy',Math.PI,false);

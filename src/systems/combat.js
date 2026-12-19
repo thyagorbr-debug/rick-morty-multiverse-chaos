@@ -14,7 +14,7 @@ function placePortal(which){
   let dx=aim.x-cx,dy=aim.y-cy;const d=Math.hypot(dx,dy),maxD=430*(hasSkill('portal1')?1.35:1);
   if(d>maxD){dx*=maxD/d;dy*=maxD/d;}
   const px=clamp(cx+dx,40,G.levelWidth-40),py=clamp(cy+dy,60,GROUND_Y-30);
-  G.portals[which]={x:px,y:py,t:0,which};
+  G.portals[which]={x:px,y:py,t:0,which};P.portalT=.4;
   AudioSys.sfx('portal');
   burst(px,py,portalColor(which),16,180);
   if(G.portals.A&&G.portals.B&&S.portalUses===0)
@@ -121,7 +121,7 @@ function damagePlayer(amount,fromX){
   if(P.shield&&P.energy>4){P.energy=Math.max(0,P.energy-14);AudioSys.sfx('switch');
     burst(P.x+P.w/2,P.y+P.h/2,'#37e6ff',12,180);P.invuln=.35;return;}
   const dmg=Math.max(1,Math.round(amount*DIFF[S.difficulty].dmg));
-  P.hp-=dmg;P.invuln=1.1;G.combo=0;
+  P.hp-=dmg;P.invuln=1.1;P.hurtT=.55;G.combo=0;
   AudioSys.sfx('hurt');if(S.settings.shake)G.shake=Math.max(G.shake,8);
   burst(P.x+P.w/2,P.y+P.h/2,'#ff5c5c',16,240);
   if(fromX!==undefined)P.vx=(P.x+P.w/2<fromX?-1:1)*260;

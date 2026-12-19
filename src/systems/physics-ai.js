@@ -33,7 +33,7 @@ function portalTeleport(entity,isPlayer){
   burst(to.x,to.y,to.which==='A'?'#37e6ff':'#7CFC00',18,220);
   AudioSys.sfx('teleport');
   if(isPlayer){
-    S.portalUses++;save();
+    S.portalUses++;save();entity.portalT=.45;
     if(S.portalUses>=20)unlockAch('portal20');
     if(G.event&&G.event.id==='portal')P.energy=Math.min(P.maxEnergy,P.energy+18);
     if(hasSkill('portal2')){P.energy=Math.min(P.maxEnergy,P.energy+14);entity.vx+=(entity.face||1)*160;}
@@ -81,7 +81,7 @@ function updatePlayer(dt){
   P.shootCd-=dt;
   if(actionDown('shoot')&&P.shootCd<=0)playerShoot();
   // timers
-  P.invuln-=dt;P.portalCd-=dt;P.meeseeksCd-=dt;P.rapid-=dt;P.triple-=dt;P.specialCd-=dt;P.rage-=dt;P.panic-=dt;
+  P.invuln-=dt;P.portalCd-=dt;P.meeseeksCd-=dt;P.rapid-=dt;P.triple-=dt;P.specialCd-=dt;P.rage-=dt;P.panic-=dt;P.hurtT=(P.hurtT||0)-dt;P.portalT=(P.portalT||0)-dt;
   P.energy=Math.min(P.maxEnergy,P.energy+(7+upg('energy')*2.2)*c.regen*(hasSkill('energy1')?1.4:1)*dt);
   if(S.character==='poopy'){P.regenT+=dt;if(P.regenT>14){P.regenT=0;if(P.hp<P.maxHp){P.hp++;floatText(P.x,P.y-20,'+❤ Ooh wee!','#ff8fab');updateHUD();}}}
   const wasGround=P.onGround,fallV=P.vy;
